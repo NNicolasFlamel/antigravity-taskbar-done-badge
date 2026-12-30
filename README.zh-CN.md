@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="assets/logo.svg" alt="Taskbar Done Badge Logo" width="88" height="88" />
+<img src="assets/logo.svg" alt="Taskbar Done Badge Logo" width="84" height="84" />
 
-# Antigravity Taskbar Done Badge
+# Antigravity 任务栏完成角标插件
 
-**当 Antigravity 在后台回答完你的问题时，直接在 Windows 10/11 任务栏图标右上角（或左上角）亮起完成角标。**
+**当 Antigravity 在后台回答完问题时，自动在 Windows 任务栏图标右上角亮起角标提醒，切回窗口立刻消失。**
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D4?logo=windows)](https://github.com/NNicolasFlamel/antigravity-taskbar-done-badge)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E.svg)](LICENSE)
@@ -20,52 +20,71 @@
 
 ---
 
-## 为什么做这个插件？
+## 30 秒傻瓜式安装（仅支持 Windows 10 / 11）
 
-提问后切去刷网页、写文档或看代码时，很难一眼判断后台的 Antigravity 是否已经答完。Windows 原生的 `SetOverlayIcon` 接口又把角标死锁在右下角、样式受限。
+### 方法一：鼠标双击安装（最简单，完全不用敲命令）
 
-**Taskbar Done Badge** 基于 Antigravity 的 `Stop` 生命周期 Hook，结合 Windows UI Automation 和透明穿透浮层，在后台回答完成时，直接在任务栏 Antigravity 图标的**右上角或左上角**渲染一枚精致的完成角标，切回窗口后自动消失。
+1. 点击本页右上角的绿色 **`<> Code`** 按钮 → 点 **`Download ZIP`** 下载压缩包，并**解压**出来。
+2. 打开解压后的文件夹，直接**双击 `Install.bat`**。
+3. 等待约 2 秒，看到任务栏上的 Antigravity 图标右上角亮起预览角标，就**装好了**！（无需重启电脑或客户端）
 
-## 主要特性
+> 小提示：如果首次双击 `Install.bat` 时 Windows 弹出蓝色安全提醒，点「**更多信息 → 仍要运行**」即可；或者直接用下面方法二。
 
-- **自由指定右上角 / 左上角**：突破 Windows 原生角标只能固定在右下角的限制。
-- **4 套内置样式，改 `config.json` 即生效**：支持 `google`（无白框谷歌四色渐变 + 白对勾）、`green`（绿底白对勾）、`blue`（蓝底白对勾）、`red`（经典未读小红点），还可按需开关白色外框、调节尺寸。
-- **智能不打扰**：仅在 Antigravity 处于后台且正常回答完成时触发；如果你正在看着 Antigravity 窗口，或手动取消生成，不会误触。
-- **切回即消，平时零常驻**：一旦点击或切换回 Antigravity 窗口，角标立即消失并自动退出进程，平时不占后台内存。
-- **完全鼠标穿透、不抢焦点**：直接点角标也能正常点中下面的 Antigravity 图标切回窗口。
-- **高兼容桌面适配**：自动跟随 Windows 11 居中任务栏图标左右位移、兼容多显示器任务栏、兼容“从不合并任务栏按钮”宽标签、Per-Monitor 高 DPI 清晰渲染，全屏看视频/自动隐藏任务栏时自动避让。
-- **纯源码本地编译、零外部依赖**：仅调用 Windows 自带 `.NET Framework 4.x` 编译器（`csc.exe`）约 2 秒编完，不依赖 Python/Node/VS，不注入 Antigravity 进程，无任何联网行为。
+### 方法二：一行命令自动装（连下载解压都省了）
 
-## 环境要求
+在桌面右键选「在终端中打开」（或按 `Win + X` 选 **终端 / PowerShell**），复制下面这一行粘贴进去按回车即可：
 
-- **系统**：Windows 10 / Windows 11
-- **客户端**：Google Antigravity 桌面端（Antigravity App）
+```powershell
+irm https://raw.githubusercontent.com/NNicolasFlamel/antigravity-taskbar-done-badge/main/scripts/web-install.ps1 | iex
+```
 
-## 快速安装
+---
 
-1. 克隆仓库（或点击 GitHub 页面 **Code → Download ZIP** 解压）：
+## 怎么使用？
 
-   ```powershell
-   git clone https://github.com/NNicolasFlamel/antigravity-taskbar-done-badge.git
-   cd antigravity-taskbar-done-badge
-   ```
+**装完就不用管了，全自动运行：**
 
-2. 运行一键安装脚本（会自动复制到 `%USERPROFILE%\.gemini\config\plugins\taskbar-done-badge` 并在本机编译）：
+- 给 Antigravity 提问后，放心切去刷网页、看文档、写代码；
+- 等它回答结束，任务栏 Antigravity 图标右上角会自动亮起谷歌四色渐变小对勾；
+- 你一点回 Antigravity 窗口，角标会**立刻消失**，平时不占任何后台内存；
+- 如果你本来就在看着 Antigravity 窗口，它不会弹出来打扰你。
 
-   ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
-   ```
+---
 
-3. 安装完成！下一轮对话起就会自动生效。你也可以随时在 Antigravity 左侧 **Plugins → Installed → Taskbar Done Badge** 中一键开启或关闭（如果桌面端缓存未及时刷新出新目录，刷新界面或重启一次客户端即可看到）。
+## 改颜色、换左上角、加提示音（可视化界面）
 
-> 想安装后立刻预览效果，可以加上 `-Preview` 参数：
-> ```powershell
-> powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Preview
-> ```
+不用改代码、不用懂 JSON，点点鼠标就能换样式：
 
-## 自定义配置（`config.json`）
+- 直接**双击 `Settings.bat`**（解压文件夹里或插件安装目录里都有）；
+- 自由选择：**右上角 / 左上角**、**谷歌渐变 / 绿底对勾 / 蓝底对勾 / 经典小红点**、**角标大小**、**白色外框**、**系统提示音**、**任务栏闪烁**；
+- 点「**预览 5 秒**」可以直接在任务栏看实时效果，满意后点「**保存设置**」立即生效！
 
-直接编辑 `%USERPROFILE%\.gemini\config\plugins\taskbar-done-badge\config.json`，保存后下一轮回答立刻生效，**无需重新编译**：
+---
+
+## 临时关闭或彻底卸载
+
+- **临时关闭**：在 Antigravity 左侧 **Plugins → Installed** 里找到 **Taskbar Done Badge**，把开关关掉即可。
+- **彻底卸载**：直接双击 **`Uninstall.bat`**。
+
+---
+
+## 常见疑问
+
+- **安全吗？会不会影响或修改 Antigravity？**
+  完全安全。所有源码公开透明，安装时仅调用 Windows 自带组件在本机编译；**不修改 Antigravity 任何文件、不注入进程、运行时零联网、平时零后台常驻**。
+- **双屏 / 高分屏 / 任务栏居中移动能用吗？**
+  全都支持！任务栏图标随其他软件开关左右移动时会自动跟随，支持多显示器、高 DPI 缩放、宽按钮模式，全屏看视频/打游戏时会自动隐藏。
+- **支持 macOS / Linux 吗？**
+  暂不支持，目前仅适用于 Windows 10 / 11 + Antigravity 桌面端。
+
+---
+
+<details>
+<summary><b>开发者 / 进阶说明（手动编辑 config.json、Git 安装、实现原理）</b></summary>
+
+### 手动编辑 `config.json`
+
+配置文件路径：`%USERPROFILE%\.gemini\config\plugins\taskbar-done-badge\config.json`（改完保存下一轮即生效，无需重编译）：
 
 ```json
 {
@@ -80,41 +99,34 @@
 
 | 配置项 | 可选值 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- |
-| `corner` | `"top-right"`, `"top-left"` | `"top-right"` | 角标显示在任务栏图标的右上角或左上角 |
-| `theme` | `"google"`, `"green"`, `"red"`, `"blue"` | `"google"` | 主题风格（`red` 为纯红圆点，其余带白色对勾） |
-| `border` | `true`, `false` | `false` | 是否在角标最外圈添加白色描边 |
-| `size` | `12` ～ `32` | `18` | 96 DPI 下的逻辑像素大小（高分屏自动按 DPI 等比缩放） |
-| `sound` | `true`, `false` | `false` | 显示角标时是否同步播放 Windows 默认系统通知提示音 |
-| `flashTaskbar` | `true`, `false` | `false` | 是否同时触发 Windows 原生任务栏图标橙色闪烁（`FlashWindowEx`） |
+| `corner` | `"top-right"`, `"top-left"` | `"top-right"` | 角标位置（右上角 / 左上角） |
+| `theme` | `"google"`, `"green"`, `"blue"`, `"red"` | `"google"` | 样式主题（`red` 为纯红未读圆点，其余带白色对勾） |
+| `border` | `true`, `false` | `false` | 是否显示外圈白色描边 |
+| `size` | `12` ～ `32` | `18` | 96 DPI 下的逻辑像素直径（高分屏自动缩放） |
+| `sound` | `true`, `false` | `false` | 回答完成时是否播放 Windows 默认通知提示音 |
+| `flashTaskbar` | `true`, `false` | `false` | 是否同时触发 Windows 原生任务栏橙色闪烁（`FlashWindowEx`） |
 
-## 手动预览测试
-
-即使 Antigravity 当前在前台，也可以运行下面的命令强制预览 6 秒：
+### 通过 Git 安装
 
 ```powershell
-& "$env:USERPROFILE\.gemini\config\plugins\taskbar-done-badge\bin\TaskbarBadgeOverlay.exe" --force --timeout=6
+git clone https://github.com/NNicolasFlamel/antigravity-taskbar-done-badge.git
+cd antigravity-taskbar-done-badge
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Preview
 ```
 
-也可以通过命令行临时试看其他样式（不改动 `config.json`）：
+### 命令行临时预览其他样式
 
 ```powershell
 & "$env:USERPROFILE\.gemini\config\plugins\taskbar-done-badge\bin\TaskbarBadgeOverlay.exe" --force --theme=green --border=true --corner=top-left --timeout=6
 ```
 
-## 卸载
-
-在仓库目录运行卸载脚本（或直接删除 `%USERPROFILE%\.gemini\config\plugins\taskbar-done-badge` 文件夹）：
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\uninstall.ps1
-```
-
-## 实现原理与安全说明
+### 实现原理
 
 1. `hooks.json` 注册了 Antigravity 的 `Stop` 生命周期 Hook，调用 `bin\TaskbarBadgeHook.exe`。
-2. 每轮正常结束且 `Antigravity` 不在前台时，`TaskbarBadgeHook.exe` 以完全分离模式（`bInheritHandles = false`）拉起 `bin\TaskbarBadgeOverlay.exe`，并在约 `60 ms` 内返回 `{"decision":"stop"}` 退出，绝不卡顿对话。
-3. `TaskbarBadgeOverlay.exe` 通过 Windows 原生 UI Automation 实时读取任务栏 Antigravity 按钮坐标，使用 `UpdateLayeredWindow` 绘制逐像素抗锯齿的穿透浮层（`WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOPMOST | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW`），并在你切回 Antigravity 的瞬间退出清理。
-4. 全程**不注入 DLL、不修改 Antigravity 客户端文件、无任何网络请求或数据上报**，全部源码透明可审计。
+2. 回答正常结束且 `Antigravity` 不在前台时，`TaskbarBadgeHook.exe` 以完全分离模式（`bInheritHandles = false`）启动 `bin\TaskbarBadgeOverlay.exe`，约 `60 ms` 内返回 `{"decision":"stop"}` 退出。
+3. `TaskbarBadgeOverlay.exe` 通过 Windows UI Automation 定位任务栏按钮（`Appid: electron.app.Antigravity`），使用 `UpdateLayeredWindow` 绘制逐像素抗锯齿的鼠标穿透浮层（`WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOPMOST | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW`），并在切回窗口的瞬间自动销毁退出。
+
+</details>
 
 ## 开源协议
 

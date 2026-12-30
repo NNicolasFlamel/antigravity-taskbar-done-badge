@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="assets/logo.svg" alt="Taskbar Done Badge Logo" width="88" height="88" />
+<img src="assets/logo.svg" alt="Taskbar Done Badge Logo" width="84" height="84" />
 
 # Antigravity Taskbar Done Badge
 
-**Show a crisp completion badge right on the Windows 10/11 Antigravity taskbar icon when a response finishes in the background.**
+**Get a clear completion badge right on your Windows taskbar icon when Antigravity finishes answering in the background.**
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0078D4?logo=windows)](https://github.com/NNicolasFlamel/antigravity-taskbar-done-badge)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22C55E.svg)](LICENSE)
@@ -20,52 +20,67 @@
 
 ---
 
-## Why This Plugin?
+## Install in 30 Seconds (Windows 10 / 11)
 
-When you send a prompt to Antigravity and switch to your browser, terminal, or documents, Windows doesn't put a status badge on the Antigravity taskbar icon once the answer is ready — and Windows' native `SetOverlayIcon` API is hardcoded to the bottom-right corner.
+### Option A: Double-Click Install (Easiest — No Commands Needed)
 
-**Taskbar Done Badge** uses Antigravity's native `Stop` lifecycle hook together with Windows UI Automation and a click-through layered overlay so you get an instant, unobtrusive completion badge right on the **top-right (or top-left)** corner of your Antigravity taskbar icon.
+1. Click the green **`<> Code`** button at the top-right of this page → click **`Download ZIP`**, then **unzip** the folder.
+2. Open the unzipped folder and **double-click `Install.bat`**.
+3. Wait 2 seconds — when you see the badge pop up on your Antigravity taskbar icon, **you're all set!**
 
-## Features
+> If Windows shows a blue SmartScreen prompt on first double-click, click **More info → Run anyway** (or use Option B below).
 
-- **Top-Right / Top-Left Placement** — Breaks free from Windows' bottom-right-only `SetOverlayIcon` limitation.
-- **4 Built-in Styles via `config.json`** — `google` (borderless 4-color gradient + white checkmark), `green`, `blue`, and `red` (unread dot), with optional white border and custom size.
-- **Smart & Unobtrusive** — Only triggers when Antigravity is in the background and the turn finishes normally (never interrupts while you're already looking at Antigravity or when you cancel a run).
-- **Auto-Dismiss & Zero Idle Footprint** — Disappears the instant you switch back to Antigravity and exits cleanly; no background daemon runs while idle.
-- **Click-Through & Non-Focus-Stealing** — Clicking directly on the badge clicks straight through to the Antigravity taskbar icon.
-- **Dynamic Taskbar Tracking** — Automatically follows centered Windows 11 icons as other apps open/close, works across multi-monitor taskbars, supports "Never combine" wide taskbar buttons, adapts to Per-Monitor HiDPI scaling, and hides automatically during fullscreen apps or auto-hidden taskbars.
-- **Zero External Dependencies & 100% Auditable** — Pure C# source compiled locally on your machine using Windows' built-in `.NET Framework 4.x` (`csc.exe`). No DLL injection, no network requests, no telemetry.
+### Option B: One-Line PowerShell Install (No Download / No Git Needed)
 
-## Requirements
+Press `Win + X` → open **Terminal / PowerShell**, paste this single line, and press `Enter`:
 
-- **OS**: Windows 10 or Windows 11 (x64 / x86 with built-in .NET Framework 4.x)
-- **App**: Google Antigravity Desktop App
+```powershell
+irm https://raw.githubusercontent.com/NNicolasFlamel/antigravity-taskbar-done-badge/main/scripts/web-install.ps1 | iex
+```
 
-## Quick Install
+---
 
-1. Clone this repository (or download and unzip the source code):
+## How to Use
 
-   ```powershell
-   git clone https://github.com/NNicolasFlamel/antigravity-taskbar-done-badge.git
-   cd antigravity-taskbar-done-badge
-   ```
+**Nothing to configure — it works automatically!**
 
-2. Run the one-click installer (copies the plugin to `%USERPROFILE%\.gemini\config\plugins\taskbar-done-badge` and compiles it locally in ~2 seconds):
+- Ask Antigravity a question and switch to your browser, docs, or other apps.
+- As soon as Antigravity finishes answering, a badge appears on the **top-right** of its taskbar icon.
+- The moment you click back to Antigravity, the badge **disappears automatically** (zero background process when idle).
+- If you're already looking at Antigravity, it stays out of your way and won't pop up.
 
-   ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
-   ```
+---
 
-3. That's it! Antigravity automatically discovers enabled plugins on the next turn. You can also manage or toggle it anytime under **Plugins → Installed → Taskbar Done Badge** (refresh or restart Antigravity if the UI cache hasn't listed the new folder yet).
+## Customize Color, Position, or Sound (Visual Settings)
 
-> Want to preview the badge immediately after installing? Pass `-Preview`:
-> ```powershell
-> powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Preview
-> ```
+Want to switch to a **green check**, **blue check**, or **red dot**, move it to the **top-left**, add a **white border**, resize it, or turn on a **notification sound**?
 
-## Configuration (`config.json`)
+- Just **double-click `Settings.bat`** (inside the folder you downloaded, or inside `%USERPROFILE%\.gemini\config\plugins\taskbar-done-badge`).
+- Pick your options, click **Preview (5s)** to see it live on your taskbar, and click **Save**.
 
-Edit `%USERPROFILE%\.gemini\config\plugins\taskbar-done-badge\config.json` — changes take effect on the very next response without recompiling:
+---
+
+## Pause or Uninstall
+
+- **Temporarily turn off**: Open Antigravity → **Plugins → Installed** → toggle off **Taskbar Done Badge**.
+- **Completely uninstall**: Double-click **`Uninstall.bat`**.
+
+---
+
+## FAQ
+
+- **Which systems are supported?** Windows 10 and Windows 11 running the Google Antigravity Desktop App.
+- **Is it safe?** Yes! Everything is open-source C# code compiled locally on your PC using Windows' built-in `.NET Framework`. It does **not** inject into or modify Antigravity, makes **zero** network calls at runtime, and uses **zero** background memory when idle.
+- **Does it work with multi-monitor / centered / wide taskbars?** Yes — it automatically tracks Windows 11 centered icons, multi-monitor taskbars, "Never combine" buttons, HiDPI scaling, and hides during fullscreen videos/games.
+
+---
+
+<details>
+<summary><b>Advanced / Developer Details (config.json, CLI flags, Architecture)</b></summary>
+
+### Manual `config.json`
+
+Edit `%USERPROFILE%\.gemini\config\plugins\taskbar-done-badge\config.json` (takes effect on the next response without rebuilding):
 
 ```json
 {
@@ -80,41 +95,34 @@ Edit `%USERPROFILE%\.gemini\config\plugins\taskbar-done-badge\config.json` — c
 
 | Option | Values | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `corner` | `"top-right"`, `"top-left"` | `"top-right"` | Corner of the Antigravity taskbar icon where the badge appears |
-| `theme` | `"google"`, `"green"`, `"red"`, `"blue"` | `"google"` | Badge color style (`red` renders a clean unread dot; others show a white checkmark) |
-| `border` | `true`, `false` | `false` | Whether to draw a crisp white outer ring around the badge |
-| `size` | `12` – `32` | `18` | Logical badge diameter in pixels at 96 DPI (scales automatically with display DPI) |
-| `sound` | `true`, `false` | `false` | Play your Windows default notification sound when the badge appears |
+| `corner` | `"top-right"`, `"top-left"` | `"top-right"` | Corner of the Antigravity taskbar icon |
+| `theme` | `"google"`, `"green"`, `"blue"`, `"red"` | `"google"` | Badge color theme (`red` renders a clean dot without checkmark) |
+| `border` | `true`, `false` | `false` | Draw a crisp white outer ring around the badge |
+| `size` | `12` – `32` | `18` | Logical diameter at 96 DPI (scales automatically with display DPI) |
+| `sound` | `true`, `false` | `false` | Play Windows default notification sound |
 | `flashTaskbar` | `true`, `false` | `false` | Also trigger native Windows taskbar flashing (`FlashWindowEx`) |
 
-## Manual Test & Troubleshooting
-
-Preview the badge for 6 seconds even while Antigravity is in the foreground:
+### Install via Git
 
 ```powershell
-& "$env:USERPROFILE\.gemini\config\plugins\taskbar-done-badge\bin\TaskbarBadgeOverlay.exe" --force --timeout=6
+git clone https://github.com/NNicolasFlamel/antigravity-taskbar-done-badge.git
+cd antigravity-taskbar-done-badge
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Preview
 ```
 
-You can also try themes on the fly via CLI flags:
+### CLI Preview Test
 
 ```powershell
 & "$env:USERPROFILE\.gemini\config\plugins\taskbar-done-badge\bin\TaskbarBadgeOverlay.exe" --force --theme=green --border=true --corner=top-left --timeout=6
 ```
 
-## Uninstall
+### How It Works
 
-Run the uninstaller from the repository directory (or remove `%USERPROFILE%\.gemini\config\plugins\taskbar-done-badge` directly):
+1. `hooks.json` registers an Antigravity `Stop` lifecycle hook invoking `bin\TaskbarBadgeHook.exe`.
+2. On normal turn completion when `Antigravity` is not the foreground window, `TaskbarBadgeHook.exe` launches `bin\TaskbarBadgeOverlay.exe` detached (`bInheritHandles = false`) and immediately returns `{"decision":"stop"}` (~60 ms).
+3. `TaskbarBadgeOverlay.exe` finds the Antigravity taskbar button via Windows UI Automation (`Appid: electron.app.Antigravity`), draws a per-pixel alpha click-through overlay (`UpdateLayeredWindow` + `WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOPMOST | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW`), and exits the instant `Antigravity` regains focus.
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\uninstall.ps1
-```
-
-## How It Works (Security & Privacy)
-
-1. `hooks.json` registers a `Stop` lifecycle hook calling `bin\TaskbarBadgeHook.exe`.
-2. When an Antigravity turn finishes (`terminationReason != "USER_CANCELED"`) and `Antigravity` is **not** the active foreground window, `TaskbarBadgeHook.exe` spawns `bin\TaskbarBadgeOverlay.exe` detached (`bInheritHandles = false`) and immediately exits with `{"decision":"stop"}` in ~60 ms so it never blocks Antigravity.
-3. `TaskbarBadgeOverlay.exe` locates the Antigravity button via standard Windows UI Automation (`Appid: electron.app.Antigravity`), renders an anti-aliased premultiplied-alpha window (`UpdateLayeredWindow` + `WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOPMOST | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW`), tracks taskbar movement, and exits the moment `Antigravity` regains focus.
-4. No DLL injection, no modification to Antigravity binaries, no background service when idle, and zero network calls.
+</details>
 
 ## License
 

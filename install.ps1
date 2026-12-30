@@ -20,7 +20,7 @@ New-Item -ItemType Directory -Force -Path (Join-Path $targetRoot 'assets') | Out
 New-Item -ItemType Directory -Force -Path (Join-Path $targetRoot 'src') | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $targetRoot 'scripts') | Out-Null
 
-# Copy plugin manifest, hook config, docs, assets, sources, and build script
+# Copy plugin manifest, hook config, docs, assets, sources, and helper scripts
 Copy-Item (Join-Path $sourceRoot 'plugin.json') (Join-Path $targetRoot 'plugin.json') -Force
 Copy-Item (Join-Path $sourceRoot 'hooks.json') (Join-Path $targetRoot 'hooks.json') -Force
 Copy-Item (Join-Path $sourceRoot 'README.md') (Join-Path $targetRoot 'README.md') -Force
@@ -30,9 +30,21 @@ if (Test-Path (Join-Path $sourceRoot 'README.zh-CN.md')) {
 if (Test-Path (Join-Path $sourceRoot 'LICENSE')) {
     Copy-Item (Join-Path $sourceRoot 'LICENSE') (Join-Path $targetRoot 'LICENSE') -Force
 }
+if (Test-Path (Join-Path $sourceRoot 'Settings.bat')) {
+    Copy-Item (Join-Path $sourceRoot 'Settings.bat') (Join-Path $targetRoot 'Settings.bat') -Force
+}
+if (Test-Path (Join-Path $sourceRoot 'Uninstall.bat')) {
+    Copy-Item (Join-Path $sourceRoot 'Uninstall.bat') (Join-Path $targetRoot 'Uninstall.bat') -Force
+}
+if (Test-Path (Join-Path $sourceRoot 'uninstall.ps1')) {
+    Copy-Item (Join-Path $sourceRoot 'uninstall.ps1') (Join-Path $targetRoot 'uninstall.ps1') -Force
+}
 Copy-Item (Join-Path $sourceRoot 'assets\logo.svg') (Join-Path $targetRoot 'assets\logo.svg') -Force
 Copy-Item (Join-Path $sourceRoot 'src\*.cs') (Join-Path $targetRoot 'src\') -Force
 Copy-Item (Join-Path $sourceRoot 'scripts\build.ps1') (Join-Path $targetRoot 'scripts\build.ps1') -Force
+if (Test-Path (Join-Path $sourceRoot 'scripts\settings-ui.ps1')) {
+    Copy-Item (Join-Path $sourceRoot 'scripts\settings-ui.ps1') (Join-Path $targetRoot 'scripts\settings-ui.ps1') -Force
+}
 
 # Preserve user's config.json on upgrades unless -OverwriteConfig is specified
 $targetConfig = Join-Path $targetRoot 'config.json'
@@ -50,9 +62,9 @@ if ($LASTEXITCODE -ne 0) {
 
 Write-Host ""
 Write-Host "Installed successfully!" -ForegroundColor Green
-Write-Host "  Edit settings anytime: $targetConfig"
-Write-Host "  Toggle on/off in Antigravity: Plugins -> Installed -> Taskbar Done Badge"
-Write-Host "  Preview badge now: `"$targetRoot\bin\TaskbarBadgeOverlay.exe`" --force --timeout=6"
+Write-Host "  Customize visually: double-click Settings.bat"
+Write-Host "  Settings file:      $targetConfig"
+Write-Host "  Manage in app:      Antigravity -> Plugins -> Installed -> Taskbar Done Badge"
 
 if ($Preview) {
     Start-Process -FilePath (Join-Path $targetRoot 'bin\TaskbarBadgeOverlay.exe') -ArgumentList '--force --timeout=6'
