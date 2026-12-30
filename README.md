@@ -20,6 +20,16 @@
 
 ---
 
+## About & Why We Built This
+
+When using Antigravity, it's common to send a complex prompt and switch over to your browser, docs, or code while it works. Because the Antigravity desktop app doesn't currently offer a native completion badge on the Windows taskbar, it's easy to either forget the reply finished minutes ago or keep switching back just to check on progress.
+
+Windows' built-in `SetOverlayIcon` API also restricts badges to the bottom-right corner with limited visual control. So we built a small, lightweight plugin around Antigravity's `Stop` lifecycle hook: whenever a response finishes while Antigravity is in the background, a crisp badge appears in the top-right (or top-left) corner of its taskbar icon, then vanishes and exits cleanly the instant you click back — with zero background process left running when idle.
+
+This started as a personal quality-of-life tool to solve a daily annoyance. After smoothing out the styling and adding double-click install and visual settings, we decided to share it as an open-source project for anyone else on Windows who likes to multitask while Antigravity works.
+
+---
+
 ## Install in 30 Seconds (Windows 10 / 11)
 
 ### Option A: Double-Click Install (Easiest — No Commands Needed)
