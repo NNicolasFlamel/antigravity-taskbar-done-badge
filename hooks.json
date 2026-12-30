@@ -1,0 +1,11 @@
+{
+  "taskbar-done-badge": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "bin\\TaskbarBadgeHook.exe",
+        "timeout": 10
+      }
+    ]
+  }
+}

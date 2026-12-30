@@ -1,0 +1,10 @@
+{
+  "name": "taskbar-done-badge",
+  "displayName": "Taskbar Done Badge",
+  "description": "Displays a customizable completion badge on the Windows 10/11 Antigravity taskbar icon when a response finishes while Antigravity is in the background.",
+  "version": "1.2.0",
+  "logo": "assets/logo.svg",
+  "author": "NNicolasFlamel",
+  "homepage": "https://github.com/NNicolasFlamel/antigravity-taskbar-done-badge",
+  "repository": "https://github.com/NNicolasFlamel/antigravity-taskbar-done-badge"
+}

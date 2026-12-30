@@ -1,0 +1,39 @@
+name: Build & Verify (Windows)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-verify:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate JSON manifests
+        shell: pwsh
+        run: |
+          $pj = Get-Content plugin.json -Raw | ConvertFrom-Json
+          $hj = Get-Content hooks.json -Raw | ConvertFrom-Json
+          $cj = Get-Content config.json -Raw | ConvertFrom-Json
+          if ($pj.name -ne 'taskbar-done-badge') { throw "Unexpected plugin name" }
+          if (-not $hj.'taskbar-done-badge'.Stop[0].command) { throw "Missing Stop hook command" }
+          Write-Host "Validated plugin=$($pj.name) v$($pj.version) theme=$($cj.theme) corner=$($cj.corner)"
+
+      - name: Compile binaries with built-in .NET csc.exe
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\build.ps1
+          if (-not (Test-Path .\bin\TaskbarBadgeHook.exe)) { throw "Missing TaskbarBadgeHook.exe" }
+          if (-not (Test-Path .\bin\TaskbarBadgeOverlay.exe)) { throw "Missing TaskbarBadgeOverlay.exe" }
+
+      - name: Verify Stop hook stdin/stdout contract
+        shell: powershell
+        run: |
+          $out = '{"terminationReason":"USER_CANCELED","fullyIdle":true}' | .\bin\TaskbarBadgeHook.exe
+          if ($LASTEXITCODE -ne 0) { throw "Non-zero exit code: $LASTEXITCODE" }
+          if ($out.Trim() -ne '{"decision":"stop"}') { throw "Unexpected stdout: $out" }
+          Write-Host "Hook contract OK: $out"

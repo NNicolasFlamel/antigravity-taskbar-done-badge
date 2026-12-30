@@ -1,0 +1,13 @@
+# Compiled local binaries (built on each machine via scripts/build.ps1)
+bin/
+*.exe
+*.pdb
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+*.tmp

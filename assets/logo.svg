@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="tileBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="aGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34A853"/>
+      <stop offset="50%" stop-color="#FBBC05"/>
+      <stop offset="100%" stop-color="#4285F4"/>
+    </linearGradient>
+    <linearGradient id="googleBadge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EA4335"/>
+      <stop offset="33%" stop-color="#FBBC05"/>
+      <stop offset="66%" stop-color="#34A853"/>
+      <stop offset="100%" stop-color="#4285F4"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="24" width="84" height="84" rx="20" fill="url(#tileBg)" stroke="#94A3B8" stroke-width="3"/>
+  <path d="M38 84 L58 42 L78 84" fill="none" stroke="url(#aGrad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="44" y="96" width="28" height="6" rx="3" fill="#2563EB"/>
+  <circle cx="94" cy="34" r="24" fill="url(#googleBadge)"/>
+  <path d="M83 34 L91 42 L106 26" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
